@@ -1,0 +1,229 @@
+table maintenance_schedule
+	lineageTag: dc202f3a-41fb-4232-ac01-dfd43e4b3a8f
+
+	measure TotalEquipment = ```
+			
+			CALCULATE(
+			    COUNTROWS('maintenance_schedule'),
+			    'maintenance_schedule'[status_code] = "maintenance.state.pending",
+			    FILTER(
+			        RELATEDTABLE('equipment'),
+			        'equipment'[status_code] IN {
+			            "equipment.state.available", 
+			            "equipment.state.requires.service"
+			        }
+			    )
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 1ace32d9-0e00-4419-8d84-7269f69a91d0
+
+		changedProperty = IsHidden
+
+	column id
+		dataType: string
+		lineageTag: 66bc8b7e-a59a-4589-b2f4-7311104574b5
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e42aa224-72eb-46df-8021-789dd05e09b5
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		lineageTag: ef975a54-7133-4f10-9a63-b08290c0f215
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type_id
+		dataType: string
+		lineageTag: 5eff051a-8bae-4442-9d6d-e8739f49f8a7
+		summarizeBy: none
+		sourceColumn: service_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency_unit
+		dataType: string
+		lineageTag: 424df0a5-fd18-4ba1-a1be-824d4d62b504
+		summarizeBy: none
+		sourceColumn: frequency_unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 77160d50-379d-4ab4-aecb-3c39faaa324d
+		summarizeBy: sum
+		sourceColumn: frequency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column instructions
+		dataType: string
+		lineageTag: c5f270c5-df33-4535-a854-804fc81319c8
+		summarizeBy: none
+		sourceColumn: instructions
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab5354e5-4f38-4144-a87f-5a26766b080b
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b583f387-5a2e-440e-ae91-d11bab134684
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_internal
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fc4aecb-cbf8-4c39-9e6f-fb0cea485204
+		summarizeBy: sum
+		sourceColumn: is_internal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_calculated_service_due
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f0670601-5ba4-4bfc-bb1b-d2cbdf36cfa7
+		summarizeBy: none
+		sourceColumn: date_calculated_service_due
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status_code
+		dataType: string
+		lineageTag: 03ee498a-fb65-42a7-b422-bfaa54d4a589
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Due' = ```
+			
+			VAR DueDate = maintenance_schedule[date_calculated_service_due]
+			VAR DaysUntilDue =
+			  IF (
+			        NOT ISBLANK(DueDate),
+			        DATEDIFF(TODAY(), DueDate, DAY),
+			        BLANK()
+			  )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(DueDate), "No Due Date",
+			        DaysUntilDue >= 0 && DaysUntilDue <= 30, "Due in 30 days",
+			        DaysUntilDue > 30 && DaysUntilDue <= 60, "Due in 60 days",
+			        DaysUntilDue > 60 && DaysUntilDue <= 90, "Due in 90 days",
+			        DaysUntilDue > 90, "Beyond 90 days",
+			        DaysUntilDue < 0, "Past Due"
+			    
+			    )
+			```
+		lineageTag: e06028ac-6a42-4cb0-8c09-73bb02972c80
+		summarizeBy: none
+		sortByColumn: 'Service Due Ordinal'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Due Ordinal' = ```
+			
+			VAR DueDate = 'maintenance_schedule'[date_calculated_service_due]
+			VAR DaysUntilDue =
+			  IF (
+			        NOT ISBLANK(DueDate),
+			        DATEDIFF(TODAY(), DueDate, DAY),
+			        BLANK()
+			  )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(DueDate), 0,
+			        DaysUntilDue >= 0 && DaysUntilDue <= 30, 2,
+			        DaysUntilDue > 30 && DaysUntilDue <= 60, 3,
+			        DaysUntilDue > 60 && DaysUntilDue <= 90, 4,
+			        DaysUntilDue > 90, 5,
+			        DaysUntilDue < 0, 1
+			    
+			    )
+			```
+		formatString: 0
+		lineageTag: 21e6759a-ca9a-46a7-8829-4230ac627625
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition maintenance_schedule = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    maintenance_schedule_ = Dataflow{[entity="maintenance_schedule",version=""]}[Data],
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(maintenance_schedule_, {{"frequency_unit", each Text.AfterDelimiter(_, ".", 2), type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Extracted Text After Delimiter",{{"frequency_unit", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

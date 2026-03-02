@@ -1,0 +1,5 @@
+role LoginActivity
+	modelPermission: read
+
+	annotation PBI_Id = ed00a0c3e8b6438098e33d808c620738
+

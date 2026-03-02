@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Deliverable Reviews"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5250a464-8c1d-8ec5-4f51-266fe66429b5"
+  }
+}

@@ -1,0 +1,17 @@
+role 'LoginActivity.User'
+	modelPermission: read
+
+	tablePermission tenant_user = [email_address] == USERPRINCIPALNAME()
+		metadataPermission: read
+
+	tablePermission tenant_user_log
+		metadataPermission: read
+
+	tablePermission organization
+		metadataPermission: read
+
+	tablePermission site
+		metadataPermission: read
+
+	annotation PBI_Id = eb259147f7c3448b9d080ee163d47165
+

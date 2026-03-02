@@ -1,0 +1,148 @@
+relationship 383ffcf5-e9dc-4f6d-ba6f-23d6d43e7752
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Critical Components'.date_test_completed
+	toColumn: LocalDateTable_00cd1ace-78b9-4815-a88e-46d1169c47a0.Date
+
+relationship 0068ed3f-8b2b-4fc9-8571-d71870316fec
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Critical Components'.date_canceled
+	toColumn: LocalDateTable_4cfdce5e-c659-46d4-81e8-e1eeaa7ee969.Date
+
+relationship 7f737427-b56c-40b9-85b7-b2987494c05f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificates.date_terminated
+	toColumn: LocalDateTable_7ecf91fc-ef56-4718-a12b-944a3acfe523.Date
+
+relationship 72f5a464-db27-4684-99a3-35f5c2518c17
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificates.date_canceled
+	toColumn: LocalDateTable_cd7c08c5-6e64-477a-903d-66cacd34d106.Date
+
+relationship f2117a62-c8d8-453f-8224-40f0195738c7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificates.date_suspended
+	toColumn: LocalDateTable_dfe03174-2867-4f4a-a34b-9b64ef970bb9.Date
+
+relationship 8da8c0fa-3741-458e-bb9f-20222eb6433d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificates.date_issued
+	toColumn: LocalDateTable_6d6a6733-a822-4163-b1b5-e89630d80f46.Date
+
+relationship f214e8c6-75bc-489e-b8e8-74598f24cd88
+	fromColumn: Certificates.body_id
+	toColumn: CertificationBody_Lookup.id
+
+relationship 31520f3c-a113-45e9-9940-34521c32bc25
+	fromColumn: Certificates.region_id
+	toColumn: CertificateRegion_Lookup.id
+
+relationship 84b674df-1e0d-45cf-a799-c9612b2f0150
+	fromColumn: 'Critical Components'.certificate_id
+	toColumn: Certificates.id
+
+relationship 7a805696-7b05-40d2-b283-77a657486f30
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Certification Marks'.certificate_id
+	toColumn: Certificates.id
+
+relationship c311b91b-9b34-4aae-866f-a5dfe6293259
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Certification Tags'.certificate_id
+	toColumn: Certificates.id
+
+relationship 5639b2dc-a2ff-4424-b084-bcfbc06cdbc8
+	fromColumn: Certificate_Critical_Component.component_test_location_id
+	toColumn: Component_Test_Location.id
+
+relationship 3c38c576-20ad-4eb0-9153-aa4704b545ce
+	fromColumn: Certificates.Status
+	toColumn: 'Certification States'.Id
+
+relationship fce2494f-4029-489a-999d-5b544298dd0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificate_Critical_Component.date_created
+	toColumn: LocalDateTable_a421f729-e4c9-4906-94bd-82a470b3772f.Date
+
+relationship 77049a8b-69f7-492b-bd24-c6dceb0b3816
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificate_Critical_Component.date_added_to_report
+	toColumn: LocalDateTable_596d13b7-e432-463a-be54-69412523fcd4.Date
+
+relationship fe8a3d18-1824-4bf1-9200-fc3b3694e2fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificate_Critical_Component.date_removed_from_report
+	toColumn: LocalDateTable_80bbd016-0856-480d-ad0e-a71adfd49640.Date
+
+relationship 679c8182-0805-42b5-b8b6-6af558643b42
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ComponentDFLastUpdate.'Updated Time in UTC'
+	toColumn: LocalDateTable_b3b12337-683c-43c3-a064-1a23e46823ce.Date
+
+relationship 09ec8046-1f56-40e9-b435-16e1c1631c69
+	fromColumn: Certificates.currency_iso_code
+	toColumn: Currency.currency_iso_code
+
+relationship 0c88d0d4-ae85-46b3-884a-e7b650f1b8cb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CurrencyDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_50c0ba06-54a1-4c7a-b73f-54f351e0531d.Date
+
+relationship 77e47024-79be-4b54-88c8-c91a062f486b
+	fromColumn: Dataflow_UUID.Workspace
+	toColumn: Workspace_UUID.Workspace
+
+relationship 657b5221-76f1-0dad-8d5f-f5fb35accd7e
+	fromColumn: Certificates.id
+	toColumn: certificate_model.certificate_id
+
+relationship e48fb81e-8465-4fd3-961f-a22da79936cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificate_Critical_Component.date_canceled
+	toColumn: LocalDateTable_0e34c87a-1dd1-424c-b761-9414e4973757.Date
+
+relationship 16470056-c4b2-4b32-a97a-adc072069114
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Certificate_Critical_Component.date_marked_exempt
+	toColumn: LocalDateTable_724dc1e5-841c-456f-b4d7-64d90203d7ba.Date
+
+relationship 0ee57870-07d2-26f2-ac31-b0ba6773bed2
+	fromColumn: Certificates.date_created
+	toColumn: Calendar.Date
+
+relationship 57b7cc80-e88d-4229-a256-df6185372486
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Critical Components'.'Date Received'
+	toColumn: LocalDateTable_86cea8d1-30b6-4704-b9c5-4ae637a4486d.Date
+
+relationship 4b2e8663-692c-4c88-9100-06b81c20e8a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Critical Components'.'Date Created'
+	toColumn: LocalDateTable_33102eea-90f5-461d-92c4-863f93edbd8a.Date
+
+relationship 651668fd-8b88-1332-00e6-3642122586b3
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Critical Components'.reference_id
+	toColumn: Certificate_Critical_Component.id
+
+relationship 0d8ecdc4-6157-b4cd-2d23-9d573cec4300
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: certificate_product.certificate_id
+	toColumn: Certificates.id
+
+relationship 7ce181d4-977d-4c90-82ff-39a9ee5ca94f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: critical_component_log.date_processed
+	toColumn: LocalDateTable_3bcfe1fd-1fe7-46b4-9218-a3f7633f12dc.Date
+
+relationship d212acc7-244f-4e2d-9e75-43a7254abace
+	joinOnDateBehavior: datePartOnly
+	fromColumn: critical_component_log.date_created
+	toColumn: LocalDateTable_1af0537e-fd76-4b21-99ee-dfc634431505.Date
+
+relationship 4162da78-6be8-3742-e199-d9a96bab6642
+	fromColumn: critical_component_log.critical_component_id
+	toColumn: 'Critical Components'.id
+

@@ -1,0 +1,48 @@
+relationship 7c99e3e6-80ae-4823-82ab-92e6b96efb49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ResourceDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b.Date
+
+relationship 1609fdf5-ac90-44dd-bcbb-b0b9f0a3bf3d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tenant_user.date_created
+	toColumn: LocalDateTable_a0f4be37-d144-4975-873f-4b05c9462539.Date
+
+relationship 32640ebf-db8f-4b7c-8ac9-39ffd9786329
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tenant_user.date_last_updated
+	toColumn: LocalDateTable_345e6daf-3c3a-4c92-8026-7d4ac8c26c16.Date
+
+relationship b4a93d5c-0bc2-48a0-8e9c-1f1080cc00c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tenant_user.date_invitation_sent
+	toColumn: LocalDateTable_37f43b10-6eca-4b02-8a6c-9c3933af571d.Date
+
+relationship a48e7d99-716b-4c12-b7bf-c8a3df005416
+	joinOnDateBehavior: datePartOnly
+	fromColumn: TenantDFLastUpdated.'Updated Time in UTC'
+	toColumn: LocalDateTable_7b63692a-aa14-409c-a2c7-01923e807b93.Date
+
+relationship 76bb8d96-ea16-d1bd-18f5-06b5e3576f57
+	fromColumn: tenant_user_log.tenant_user_id
+	toColumn: tenant_user.id
+
+relationship c30378bc-6ae4-a120-a731-3d8066af7a5d
+	crossFilteringBehavior: bothDirections
+	fromColumn: tenant_user.organization_id
+	toColumn: organization.id
+
+relationship 56cb6f90-1294-b8d5-dc86-ad106f065c61
+	crossFilteringBehavior: bothDirections
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 3aeaaa5d-d43d-48df-8724-a5b838883181
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_70be0c84-9479-4ff7-9e7d-13e141ddb93f.Date
+
+relationship c670dfba-dded-61c3-2ed9-1e0fc650128c
+	fromColumn: tenant_user_log.date_created
+	toColumn: Calendar.Date
+

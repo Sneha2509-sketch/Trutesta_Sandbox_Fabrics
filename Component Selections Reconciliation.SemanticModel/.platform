@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Component Selections Reconciliation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7a67f17a-e523-9bc4-4208-260160948008"
+  }
+}

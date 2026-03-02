@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Resource_DF_Gen2",
+    "description": "Main Dataflow for Trutesta connection to Production via gateway"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0017d06a-c6ab-90b7-4364-27d870548cbf"
+  }
+}

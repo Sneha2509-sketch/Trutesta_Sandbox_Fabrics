@@ -1,0 +1,250 @@
+table customer
+	lineageTag: e8abed61-ff87-48e8-9867-8c7c2d04bed6
+
+	column id
+		dataType: string
+		lineageTag: 41373bf1-f952-4254-a7c7-3bfaffa619e3
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: e93cd072-e643-43d5-a5b3-1a9a6bf37c97
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: 1bf48e9e-3154-4c36-bc3b-5ded910d2205
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_system_id
+		dataType: string
+		lineageTag: 7db49888-660f-4f6c-b144-62e71b82e48d
+		summarizeBy: none
+		sourceColumn: finance_system_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: a4b89ffa-d4aa-418a-9c78-e216e821070f
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 268f5792-2efd-448d-aaa0-9383c481f674
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f4a6c2a-069b-4b97-aa3d-162e084c1eef
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0cef5588-255f-43fd-afe4-4f88b6491e9a
+		summarizeBy: none
+		sourceColumn: date_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 64e3d471-0adc-47b9-aac5-d98b9f8b93bd
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6efe6d64-4ede-4b2b-a36e-f0e12870f804
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: ea6bd043-98cb-497c-984b-cd6bb167e935
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 13cc8473-092f-488c-a9cc-1319287b3385
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column legal_name
+		dataType: string
+		lineageTag: 6ba75341-849b-42f4-936a-c28f5ccf85c7
+		summarizeBy: none
+		sourceColumn: legal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dba_name
+		dataType: string
+		lineageTag: 12a541c1-f77c-4da3-bc6e-a1f4736b32fe
+		summarizeBy: none
+		sourceColumn: dba_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 22bbd56a-1d02-43d3-801f-2c8b370bb5df
+		summarizeBy: none
+		sourceColumn: about_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 79bae979-9fbb-4aa2-bb39-bf7a3ef37fd5
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_origin_code
+		dataType: string
+		lineageTag: 904e7227-2a05-4d8a-9d64-f6b0aec60207
+		summarizeBy: none
+		sourceColumn: data_origin_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column duns_number
+		dataType: string
+		lineageTag: 8646c55c-2d1b-423c-9ee9-36caa801b8d1
+		summarizeBy: none
+		sourceColumn: duns_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_iso_code
+		dataType: string
+		lineageTag: 97ee3312-b45f-42ec-ac34-c81d2894aad4
+		summarizeBy: none
+		sourceColumn: currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms
+		dataType: string
+		lineageTag: 3c551484-7743-452c-9ad0-1c883aba95b6
+		summarizeBy: none
+		sourceColumn: payment_terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_limit
+		dataType: double
+		lineageTag: f575d7ec-4205-4a52-97c1-c256cfed739a
+		summarizeBy: sum
+		sourceColumn: credit_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_limit_currency_iso_code
+		dataType: string
+		lineageTag: ea3a33ec-7143-476e-99d9-607bbc8477b9
+		summarizeBy: none
+		sourceColumn: credit_limit_currency_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column formerly_known_as
+		dataType: string
+		lineageTag: 8c91327c-6f95-49dd-888f-511ca0d5dae7
+		summarizeBy: none
+		sourceColumn: formerly_known_as
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_status
+		dataType: string
+		lineageTag: 6aa35f1d-0ef9-4115-8831-93a04841e3f6
+		summarizeBy: none
+		sourceColumn: customer_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_id
+		dataType: string
+		lineageTag: e1d56656-e437-4c7b-a2d8-a1fbb2d5a9ee
+		summarizeBy: none
+		sourceColumn: language_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_credit_hold
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 130c694f-d11d-4184-b2d2-0a93b5f32789
+		summarizeBy: none
+		sourceColumn: date_credit_hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_account_number
+		dataType: string
+		lineageTag: 971540da-838b-4847-ada8-a9ad9982ba99
+		summarizeBy: none
+		sourceColumn: shipping_account_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_iso_code
+		dataType: string
+		lineageTag: e14a3a90-e657-4459-ab99-4b5b380cbac7
+		summarizeBy: none
+		sourceColumn: country_iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow = Workspace{[dataflowId=getDataflowUUID("Customer_DF")]}[Data],
+				    customer= Dataflow{[entity="customer"]}[Data]
+				in
+				    customer
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

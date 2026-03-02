@@ -1,0 +1,160 @@
+table service_vendor
+	lineageTag: c749e803-6c6b-4932-a64f-ca9a220b7998
+
+	column id
+		dataType: string
+		lineageTag: 62f87685-b34d-49ae-a080-a29e407fa639
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: bed23fba-162b-445e-9d9b-fcb0b7a129c6
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 952f2818-35b0-4f45-b9fd-8ed7db940586
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_display_name
+		dataType: string
+		lineageTag: 2679da42-dd37-4152-82ec-13c1eb6950d1
+		summarizeBy: none
+		sourceColumn: customer_display_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_role_id
+		dataType: string
+		lineageTag: 75c1297b-2570-4342-822c-0ac1c01159d0
+		summarizeBy: none
+		sourceColumn: vendor_role_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: ab53b216-5407-4532-bf13-0251378f0e09
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d4a6e69-918d-4787-a0ee-f2792747d60f
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: dbd2d34e-afce-4b69-b7e8-626e7ad0ec71
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 89fbcdeb-ec5a-4d04-86f7-fcb8897f6428
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 3d47da87-8a24-4300-b16c-6b961bc3d86f
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column website_address
+		dataType: string
+		lineageTag: 63432f12-8665-48c6-b804-0bb35f1d5373
+		summarizeBy: none
+		sourceColumn: website_address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_code
+		dataType: string
+		lineageTag: fe5af2fe-e9fa-4277-b9f9-a4a06d1d2a65
+		summarizeBy: none
+		sourceColumn: status_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column about_path
+		dataType: string
+		lineageTag: 7e2c2a85-d276-4645-a521-4476e46181ef
+		summarizeBy: none
+		sourceColumn: about_path
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_trash
+		dataType: int64
+		formatString: 0
+		lineageTag: c16f3559-ed53-4856-ba5d-49a4842b1bf1
+		summarizeBy: sum
+		sourceColumn: in_trash
+
+		annotation SummarizationSetBy = Automatic
+
+	partition service_vendor = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    service_vendor = Dataflow{[entity="service_vendor"]}[Data]
+				in
+				    service_vendor
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

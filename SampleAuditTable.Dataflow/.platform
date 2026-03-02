@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "SampleAuditTable"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "484a4d41-4805-8865-4f8f-c7f0672916eb"
+  }
+}

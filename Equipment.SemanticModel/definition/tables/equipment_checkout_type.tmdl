@@ -1,0 +1,143 @@
+table equipment_checkout_type
+	lineageTag: d99f92b5-da10-4af5-90fb-fc9d227f93d1
+
+	column id
+		dataType: string
+		lineageTag: 6485d76c-4366-47d9-a40c-b4085a889d71
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: c050d108-d799-4eaa-be12-9b40c8c1dfde
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check_out_type_name
+		dataType: string
+		lineageTag: 4f0e70c3-bdc1-4401-8490-3e110332f2da
+		summarizeBy: none
+		sourceColumn: Check_out_type_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: b5f18479-f0ed-4547-be7c-696d6e765cf9
+		summarizeBy: none
+		sourceColumn: business_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 82226050-03b4-45eb-84a1-15ce9ccbcfea
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: c994d801-6353-4358-a11c-e725af5d7055
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkin_checklist_id
+		dataType: string
+		lineageTag: da650c42-e313-43d3-9667-d400a7d47f26
+		summarizeBy: none
+		sourceColumn: checkin_checklist_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column placeholder_template_group_id
+		dataType: string
+		lineageTag: ff831cd6-6f09-4201-bac5-1ab8a4c38cc2
+		summarizeBy: none
+		sourceColumn: placeholder_template_group_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1d70566c-9526-4a62-9983-6ca3b0637fa0
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: 3e0daec1-9bc8-4598-90b0-36a764b79f90
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6a9ec2c0-df9f-44e6-8192-a1cef197d622
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastupdated_by_name
+		dataType: string
+		lineageTag: 04c0f61e-b6d5-461d-aad5-9716b0fa83f1
+		summarizeBy: none
+		sourceColumn: lastupdated_by_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_checkout_type = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_checkout_type= Dataflow{[entity="equipment_checkout_type"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(equipment_checkout_type,{{"name_text", "Check_out_type_name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

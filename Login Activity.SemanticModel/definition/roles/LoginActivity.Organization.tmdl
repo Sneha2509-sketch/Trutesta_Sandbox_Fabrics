@@ -1,0 +1,9 @@
+role 'LoginActivity.Organization'
+	modelPermission: read
+
+	tablePermission tenant_user = [email_address] == USERPRINCIPALNAME() && RELATED(organization[id]) = [UserOrg]
+
+	tablePermission organization = [id] ==[UserOrg]
+
+	annotation PBI_Id = cd0aa9c9b5af43ac945ac269f87ebafe
+

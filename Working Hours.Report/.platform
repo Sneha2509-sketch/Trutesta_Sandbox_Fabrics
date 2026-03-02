@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Working Hours"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8b7cf1d-b169-88c3-4d75-e95b13836c03"
+  }
+}

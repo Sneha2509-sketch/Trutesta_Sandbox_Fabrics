@@ -1,0 +1,55 @@
+table 'Calibration Fields'
+	lineageTag: 73b07985-438e-41c2-b99b-b18fbc0a68d3
+
+	column 'Calibration Fields'
+		lineageTag: aff2060d-6ff0-44ec-9df4-158e0659cf17
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Calibration Fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Calibration Fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Fields Fields'
+		lineageTag: c1be04b4-94a1-4c8a-9ee3-a69c89dd37eb
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Calibration Fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Fields Order'
+		formatString: 0
+		lineageTag: 747888bc-0a78-48c8-aa77-a8c349e886cb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calibration Fields' = calculated
+		mode: import
+		source =
+				{
+				      ("Asset ID",NAMEOF('equipment'[asset_tag]),0),
+				    ("Calibration Type", NAMEOF('calibration_category'[Calibration Type]), 1),
+				    ("Calibration Frequency", NAMEOF('calibration_category'[calibration_frequency]), 2),
+				    ("Calibration Result", NAMEOF('equipment_calibration'[calibration_result]), 4),
+				    ("Date Service Completed", NAMEOF('equipment_calibration'[date_service_completed]), 5),
+				    ("Date Service Due", NAMEOF('equipment_calibration'[date_service_due]), 6),
+				    ("DaysSinceCalibrated", NAMEOF('equipment_calibration'[DaysSinceCalibrated]), 7),
+				    ("Status",NAMEOF('equipment_calibration'[Status]),8),
+				    ("Service Fee", NAMEOF('equipment_calibration'[service_fee]), 9),
+				    ("Service Type",NAMEOF('service_type'[Service Type]),10),
+				    ("URL",NAMEOF('equipment'[URL]),11)
+				}
+
+	annotation PBI_Id = cd19589b7f0e4e39850c56066345b29a
+

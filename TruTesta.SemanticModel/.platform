@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TruTesta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8ead6dab-a491-abf5-4b4e-5fcad8d435a4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Login Activity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9895c005-6ca4-8a09-4e26-515de2d74639"
+  }
+}

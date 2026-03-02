@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Quote_Request_DF_Gen2",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "661d08e1-d3eb-b013-41d5-a8e20c308d73"
+  }
+}

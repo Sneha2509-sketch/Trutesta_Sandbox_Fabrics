@@ -1,0 +1,36 @@
+table LastAuditTransfer
+	lineageTag: e87b47a5-2052-4177-962f-0a11cbc9f6e4
+
+	column sample_piece_id
+		dataType: string
+		lineageTag: 9827b7ef-f770-4fb4-9265-a42db4374e45
+		summarizeBy: none
+		sourceColumn: sample_piece_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_transferred
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 09e3b151-84e6-4c02-a4bf-2b45c3a121a3
+		summarizeBy: none
+		sourceColumn: date_transferred
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LastAuditTransfer = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = getSource(),
+				    Workspace = Source{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Sample_Tracker_DF")]}[Data],
+				    LastAuditTransfer = Dataflow{[entity="LastAuditTransfer"]}[Data]
+				in
+				    LastAuditTransfer
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

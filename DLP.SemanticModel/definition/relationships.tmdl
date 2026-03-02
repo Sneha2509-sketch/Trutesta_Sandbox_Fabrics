@@ -1,0 +1,17 @@
+relationship ea273507-2302-470d-877c-9a6a7775762f
+	crossFilteringBehavior: bothDirections
+	fromColumn: directory_entry.directory_id
+	toColumn: directory.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3dea6164-bf96-4e8f-c5dc-ae8fc7fd2e44
+	fromColumn: directory_entry.Date_of_state
+	toColumn: Calendar.Date
+
+relationship 6e10dde3-7c7f-ff80-4029-a91ff5099b09
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: directory_type.id
+	toColumn: directory.directory_type_id
+

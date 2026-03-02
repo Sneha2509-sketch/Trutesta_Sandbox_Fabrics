@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "Trutesta_Sandbox_WH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "982741b6-2177-925f-41f7-6e94793ec13f"
+  }
+}

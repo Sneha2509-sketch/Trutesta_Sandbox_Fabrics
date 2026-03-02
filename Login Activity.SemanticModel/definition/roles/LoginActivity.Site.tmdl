@@ -1,0 +1,9 @@
+role 'LoginActivity.Site'
+	modelPermission: read
+
+	tablePermission tenant_user = [email_address] == USERPRINCIPALNAME() && RELATED(site[id]) = [UserSite]
+
+	tablePermission site = [id] ==[UserSite]
+
+	annotation PBI_Id = f6eb20ab3eda4222babc918cb42358be
+

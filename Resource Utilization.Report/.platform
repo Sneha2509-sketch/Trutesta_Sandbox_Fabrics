@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Resource Utilization"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8217aff7-3ad1-bf1d-40a5-3eeb8d7179d1"
+  }
+}

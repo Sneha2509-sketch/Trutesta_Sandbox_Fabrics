@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TruTesta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a03af079-ebd0-9bcd-4513-46a0bb112ba3"
+  }
+}

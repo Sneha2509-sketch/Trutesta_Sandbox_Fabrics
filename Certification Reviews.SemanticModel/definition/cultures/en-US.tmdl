@@ -1,0 +1,998 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "certificateevents.cert_rejected_engineer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "% Cert Rejected (Engineer)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Responsible Resource": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.cert_rejected_reviewer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "% Cert Rejected (Reviewer)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reviewer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.total_certificate_events_certification_review_approved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "Total Certificate Events (Certification Review Approved)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.total_certificate_events_certification_review_queued": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "Total Certificate Events (Certification Review Queued)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Created": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.total_certificate_events_certification_reviews_rejected": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "Total Certificate Events (Certification Reviews Rejected)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.total_certificate_events_certification_reviews_rejected_ab": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "Total Certificate Events (Certification Reviews Rejected) AB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Times Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificateevents.total_certificate_events_rejected_by_reviewer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateEvents",
+			          "ConceptualProperty": "Total Certificate Events Rejected by Reviewer"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "certificatereview.accepted_first_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "% Accepted First Time"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Accepted First Time": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.approved_cert_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "% Approved Cert Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.date_approved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Date Approved"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.date_in_process": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "date_in_process"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Process Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.date_rejected": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "date_rejected"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.receive_customer_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "receive_customer_code"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "certificatereview.rejected_cert_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "% Rejected Cert Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.report_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Report Number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Report Number": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.reviewer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Reviewer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lab Reviewer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.reviews_rejected_multiple_times": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "% Reviews Rejected Multiple Times"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected Multiple Times": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.reviews_rejected_once": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "% Reviews Rejected Once"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected Once": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.total_active_certificate_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Total Active Certificate Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Active": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Active Certificate Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.total_approved_certificate_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Total Approved Certificate Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Approved Certificate Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.total_certificate_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Total Certificate Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.total_rejected_certificate_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Total Rejected Certificate Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected Certificate Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereviewstates.review_state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReviewStates",
+			          "ConceptualProperty": "Review State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Review State": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resource_lookup.name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resource_Lookup",
+			          "ConceptualProperty": "Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Responsible Resource": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Cert Reviewer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "resource_lookup.resource_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Resource_Lookup",
+			          "ConceptualProperty": "Resource Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cert Reviewer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "sample.subcategory": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Sample",
+			          "ConceptualProperty": "Sub-Category"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "servicedeliverable.report_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ServiceDeliverable",
+			          "ConceptualProperty": "Report Type"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "task.total_reviews_date_created": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Task",
+			          "ConceptualProperty": "Total Reviews (Date Created)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_final_approval": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Final Approval)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Final Approval": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_lab_review_approved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Lab Review Approved)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lab Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_canceled": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Canceled)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Canceled": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_created": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Created)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Created": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_placed_on_hold": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Placed on Hold)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "On Hold": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_resubmitted": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Resubmitted)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Resubmitted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_resumed_from_hold": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Resumed from Hold)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Resumed from Hold": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_review_submitted": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Review Submitted)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Submitted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_reviewer_declined_review_request": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Reviewer Declined Review Request)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reviewer Declined Review Request": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_reviewer_rejected_review": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Reviewer Rejected Review)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Reviewer Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Reviews Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "taskevents.total_task_events_submitted_with_errors": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "TaskEvents",
+			          "ConceptualProperty": "Total Task Events (Submitted with Errors)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Submitted with Errors": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Submitted Errors": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.report_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Report Type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Report Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.date_created": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Date Created"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Created": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.engineer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Engineer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Engineer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.total_rejections": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "total_rejections"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Times Rejected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.certificate_reviewer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "Certificate Reviewer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cert Reviewer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "certificatereview.date_approved1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CertificateReview",
+			          "ConceptualProperty": "date_approved"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date Approved": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

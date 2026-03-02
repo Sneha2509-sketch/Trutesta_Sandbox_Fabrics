@@ -1,0 +1,88 @@
+table critical_component_log
+	lineageTag: 176d0914-1a9b-489b-9fe2-4aa842ddbd4b
+
+	column id
+		dataType: string
+		lineageTag: 045066af-2956-481d-b3d9-558c9bc0be2a
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column critical_component_id
+		dataType: string
+		lineageTag: 94115ff8-339e-42ea-8451-c256f4b77ac7
+		summarizeBy: none
+		sourceColumn: critical_component_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 25f15385-02a3-4b57-b801-a8fcf33a972e
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_processed
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c8b2266f-8609-4647-a169-97f2a7433cc8
+		summarizeBy: none
+		sourceColumn: date_processed
+
+		variation Variation
+			isDefault
+			relationship: 7ce181d4-977d-4c90-82ff-39a9ee5ca94f
+			defaultHierarchy: LocalDateTable_3bcfe1fd-1fe7-46b4-9218-a3f7633f12dc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments
+		dataType: string
+		lineageTag: c2cf0e25-719d-4374-89ed-c89dcece269a
+		summarizeBy: none
+		sourceColumn: comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 03429a94-902e-4aeb-bd41-7cf8f78c691a
+		summarizeBy: none
+		sourceColumn: date_created
+
+		variation Variation
+			isDefault
+			relationship: d212acc7-244f-4e2d-9e75-43a7254abace
+			defaultHierarchy: LocalDateTable_1af0537e-fd76-4b21-99ee-dfc634431505.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: 33dde98e-29d1-45a7-a9d3-1826cd8983a5
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition critical_component_log = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Component-DF")]}[Data],
+				    critical_component_log = Dataflow{[entity="critical_component_log"]}[Data]
+				in
+				    critical_component_log
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

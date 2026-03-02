@@ -1,0 +1,80 @@
+relationship fe38e8ae-1ff8-43c9-8a64-0c64356ce531
+	fromColumn: organization.site_id
+	toColumn: site.id
+
+relationship 5a6619f8-4acd-4c3f-a4e9-43540536749e
+	fromColumn: equipment.'Equipment Type'
+	toColumn: equipment_type.id
+
+relationship 038f865d-e08d-4ac0-8973-421396268ef6
+	fromColumn: equipment.organization_id
+	toColumn: organization.id
+
+relationship 4c336332-4e44-c73e-52e1-ab4bbe548bd1
+	fromColumn: equipment.calibration_category_id
+	toColumn: calibration_category.id
+
+relationship 89ba4f04-6162-82e7-5301-b10798b81e69
+	fromColumn: equipment.status_code
+	toColumn: Equipment_States.Code
+
+relationship 59cb5803-82d2-4b61-9232-8e230ac6958b
+	fromColumn: maintenance_schedule.service_type_id
+	toColumn: service_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b9d84439-e41a-4557-579d-198ed424af2d
+	fromColumn: equipment_calibration.equipment_id
+	toColumn: equipment.id
+
+relationship 63ff3f02-deb2-aa73-be1a-8d208a2693fe
+	fromColumn: maintenance_schedule.equipment_id
+	toColumn: equipment.id
+
+relationship ddd06082-9a1d-3eb7-33b8-14d109d533cf
+	fromColumn: equipment_calibration.Date
+	toColumn: Calendar.Date
+
+relationship 0ddb31cd-2f60-a797-0220-b452c27f16b1
+	fromColumn: equipment_calibration.service_type_id
+	toColumn: service_type.id
+
+relationship 8f2ed098-ac4b-4d6b-93f9-7442865d5d06
+	isActive: false
+	fromColumn: calibration_category.calibration_service_type_id
+	toColumn: service_type.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3799ec0-7ff9-4474-ae97-7db33f9bdc42
+	isActive: false
+	fromColumn: service_type.calibration_category_id
+	toColumn: calibration_category.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6bc97a26-2070-be33-7233-a2b4ea16100a
+	fromColumn: equipment_checkout_log.equipment_id
+	toColumn: equipment.id
+
+relationship d5bc531b-2646-27c1-dd1a-69b661a2d7dd
+	fromColumn: equipment_checkout_log.checkout_type_id
+	toColumn: equipment_checkout_type.id
+
+relationship da133dff-f162-d809-d801-1db94226b8dc
+	fromColumn: equipment_checkout_log.check_out_condition_id
+	toColumn: equipment_condition.id
+
+relationship 244dbcb1-a3c9-a530-967c-c008190eea6c
+	fromColumn: equipment_checkout_log.created_by_name
+	toColumn: 'Check Out Resource'.email
+
+relationship 65f00cff-9ec7-47f2-e223-abaab4c71726
+	fromColumn: equipment_calibration.service_result_id
+	toColumn: service_result.id
+
+relationship a1ba1d71-825b-2844-c48b-5f207998e6d4
+	fromColumn: equipment_location.site_id
+	toColumn: site.id
+

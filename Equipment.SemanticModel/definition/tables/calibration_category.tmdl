@@ -1,0 +1,168 @@
+table calibration_category
+	lineageTag: 00b2e59c-4aa4-4f28-967b-5b9bb6c93f3f
+
+	column id
+		dataType: string
+		lineageTag: 07f46efa-7f84-4d15-bd47-d42eb64df9b1
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: d283e2d6-acaf-45fb-a995-43cc403f1813
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Type'
+		dataType: string
+		lineageTag: 3de2b15f-4ccf-4466-aee9-adb08adcaddd
+		summarizeBy: none
+		sourceColumn: Calibration Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_code
+		dataType: string
+		lineageTag: e0b40e68-7db0-4e59-908d-74c3569d4587
+		summarizeBy: none
+		sourceColumn: business_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 6041866f-4657-4fef-b30f-1a5b89c1d911
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: 940faec5-d42b-4ad9-b1c1-a4963b40ab86
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9ea891bb-9fe7-437f-82a1-eae6000a912c
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e6d4b94b-1306-4202-bfdd-a3ce148b98e1
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibration_source
+		dataType: string
+		lineageTag: 5bf75dee-e58a-43c7-9c65-52aaad6c6a61
+		summarizeBy: none
+		sourceColumn: calibration_source
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibration_frequency
+		dataType: string
+		lineageTag: 455c0cff-f624-447e-8a7b-9031daaf1eee
+		summarizeBy: none
+		sourceColumn: calibration_frequency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column verify_before_use
+		dataType: int64
+		formatString: 0
+		lineageTag: f8dafa36-4f94-441f-97a5-05d85e9e2e1c
+		summarizeBy: none
+		sourceColumn: verify_before_use
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_calibration_interval
+		dataType: int64
+		formatString: 0
+		lineageTag: 57af3fc0-d6b0-4af5-9ba8-135e11a7a321
+		summarizeBy: none
+		sourceColumn: max_calibration_interval
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibration_service_type_id
+		dataType: string
+		lineageTag: cbd681df-afab-4be3-ab59-651dbf1e8df7
+		summarizeBy: none
+		sourceColumn: calibration_service_type_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_calibration
+		dataType: int64
+		formatString: 0
+		lineageTag: f0ddb080-4dba-4bec-b0d1-72ba9f515629
+		summarizeBy: none
+		sourceColumn: requires_calibration
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calibration_category = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    calibration_category = Dataflow{[entity="calibration_category"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(calibration_category,{{"name_text", "Calibration Type"}}),
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(#"Renamed Columns", {{"calibration_frequency", each Text.AfterDelimiter(_, ".", 1), type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Extracted Text After Delimiter",{{"calibration_frequency", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

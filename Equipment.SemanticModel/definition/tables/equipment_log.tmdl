@@ -1,0 +1,135 @@
+table equipment_log
+	lineageTag: bc52c981-b6e0-43af-8451-0abe32c0c8d2
+
+	column id
+		dataType: string
+		lineageTag: ede1d6e8-26b5-4e35-adfc-bd5ebee58d2e
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_id
+		dataType: string
+		lineageTag: ae5d4b41-f61d-466e-b70e-c016d68c0fb1
+		summarizeBy: none
+		sourceColumn: tenant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_id
+		dataType: string
+		lineageTag: 76015a24-245d-4040-a07d-8c37307183f8
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: double
+		lineageTag: 614bde14-73bf-4aca-9ec4-4cc0a8ec3a0f
+		summarizeBy: sum
+		sourceColumn: duration
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column schedule_id
+		dataType: string
+		lineageTag: d11e4c1a-fa34-4182-a485-e8f84fea3349
+		summarizeBy: none
+		sourceColumn: schedule_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_id
+		dataType: string
+		lineageTag: f53e5a21-6403-43a4-ae20-c6fb0cfb6386
+		summarizeBy: none
+		sourceColumn: resource_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b4524f7-55e0-42bd-afff-1a17f83a572e
+		summarizeBy: none
+		sourceColumn: date_created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50fa0f56-f2fa-4771-9fd6-abe63baeca04
+		summarizeBy: none
+		sourceColumn: date_last_updated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 84c35197-0529-4ba4-a687-c549c13120a7
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_use
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c69cea08-eb12-4245-804f-811c30c85c7d
+		summarizeBy: none
+		sourceColumn: date_of_use
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column organization_id
+		dataType: string
+		lineageTag: 95f33b4b-b68f-4c57-8919-b1e30c4eab1f
+		summarizeBy: none
+		sourceColumn: organization_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_log = m
+		mode: import
+		queryGroup: 'Main Queries'
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				   Equipment_Log =Dataflow {[entity="equipment_log"]}[Data]
+				    in
+				    Equipment_Log
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

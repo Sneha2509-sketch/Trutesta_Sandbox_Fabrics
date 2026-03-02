@@ -1,0 +1,37 @@
+table equipment_service_vendor
+	lineageTag: b58fb2ca-8582-4923-a785-7a0dbac859fa
+
+	column equipment_id
+		dataType: string
+		lineageTag: d6f77534-802e-4053-8692-bd79017e2c6d
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_vendor_address_instance_id
+		dataType: string
+		lineageTag: da456755-1b22-4238-87e2-e44533b26d02
+		summarizeBy: none
+		sourceColumn: service_vendor_address_instance_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition equipment_service_vendor = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId=getWorkspaceUUID()]}[Data],
+				    Dataflow =Workspace{[dataflowId=getDataflowUUID("Equipment_DF")]}[Data],
+				    equipment_service_vendor = Dataflow{[entity="equipment_service_vendor"]}[Data]
+				in
+				    equipment_service_vendor
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

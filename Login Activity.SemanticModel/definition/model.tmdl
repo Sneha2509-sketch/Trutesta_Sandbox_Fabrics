@@ -1,0 +1,66 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Functions
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Main Queries'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Metadata Table'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup UUID_Table
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["environment","Report_Version","workspace","Dataflow_UUID","Workspace_UUID","getDataflowUUID","getWorkspaceUUID","Resource_DF_DBName","ResourceDFLastUpdated","Resource_DF_Version","Tenant_DF_DBName","TenantDFLastUpdated","Tenant_DF_Version","organization","site","tenant_user","tenant_user_log","Version","getGen2Source","getSource","DataflowGen"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __TEdtr = 1
+
+ref table Dataflow_UUID
+ref table DateTableTemplate_9c0a93d5-9b99-4824-9a83-952be9930544
+ref table Workspace_UUID
+ref table ResourceDFLastUpdated
+ref table LocalDateTable_e147448a-f5de-4f20-ae53-e518cc15e61b
+ref table Tenant_DF_DBName
+ref table Tenant_DF_Version
+ref table tenant_user
+ref table LocalDateTable_a0f4be37-d144-4975-873f-4b05c9462539
+ref table LocalDateTable_345e6daf-3c3a-4c92-8026-7d4ac8c26c16
+ref table LocalDateTable_37f43b10-6eca-4b02-8a6c-9c3933af571d
+ref table tenant_user_log
+ref table TenantDFLastUpdated
+ref table LocalDateTable_7b63692a-aa14-409c-a2c7-01923e807b93
+ref table organization
+ref table site
+ref table Resource_DF_Version
+ref table Resource_DF_DBName
+ref table Version
+ref table 'Fields Selected'
+ref table Calendar
+ref table LocalDateTable_70be0c84-9479-4ff7-9e7d-13e141ddb93f
+
+ref role LoginActivity
+ref role 'LoginActivity.User'
+ref role 'LoginActivity.Organization'
+ref role 'LoginActivity.Site'
+
+ref cultureInfo en-US
+
